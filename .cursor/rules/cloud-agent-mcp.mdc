@@ -1,0 +1,29 @@
+---
+description: Cloud Agent MCP fallbacks and Wayfair n8n/BigQuery guidance
+alwaysApply: true
+---
+
+# Cloud Agent MCP guidance
+
+## BigQuery
+
+- Prefer `scripts/bq_query.py` when the `bigquery` MCP tool fails with OAuth / DCR errors.
+- Example: `python3 scripts/bq_query.py "SELECT 1 AS test"`
+- `GOOGLE_APPLICATION_CREDENTIALS` is injected as inline JSON on Cloud Agents; the script writes a temp file before calling the client.
+
+## Glean
+
+- `glean-mcp` is the primary internal knowledge source in Cloud Agents (search, chat, code_search, read_document).
+
+## n8n (`Wf-plats-n8n-staging` / `Wf-plats-n8n-prod`)
+
+- Cloud Agent VMs are not on the Wayfair corp network and cannot complete n8n OAuth in a browser.
+- If n8n MCP shows error / tool discovery failed, use Cursor Desktop on a corp laptop:
+  1. Install plugin: Settings → Plugins → **Wayfair n8n MCP** (`wayfair-n8n-plugin`)
+  2. Authorize `wf-plats-n8n-staging` (and prod if needed) under Settings → Tools & MCP
+  3. Fully quit and reopen Cursor after install
+- Docs: https://infohub.corp.wayfair.com/display/PLAT/n8n+MCP+Plugin+Setup
+
+## cortex-mcp
+
+- Requires OAuth via Cursor Desktop; same corp-network / authorize flow as other HTTP MCP servers.
