@@ -1,0 +1,111 @@
+{
+  "name": "Example - Random Joke Formatter",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6f0d7a8b-8b9f-4d0a-a3fb-37f2fa84d001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://official-joke-api.appspot.com/random_joke",
+        "options": {}
+      },
+      "id": "7a8f5d18-9898-4b55-8400-0a0b541a3d41",
+      "name": "Get Random Joke",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0ca7f88d-29d2-4d16-8a4a-50bd1de3ef8a",
+              "name": "message",
+              "value": "={{ $json.setup + '\\n\\n' + $json.punchline }}",
+              "type": "string"
+            },
+            {
+              "id": "74f615f5-8b93-4f42-bd93-561e9461e00c",
+              "name": "source",
+              "value": "official-joke-api",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "935a8143-0b5d-4745-85fa-21636cdcc99a",
+      "name": "Format Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Example workflow\n\nClick **Execute workflow** to fetch a random joke from a public API and format it into a `message` field.\n\nNo credentials are required.",
+        "height": 220,
+        "width": 320
+      },
+      "id": "8f76be01-6f73-4f72-9978-07fb31380ff8",
+      "name": "Workflow Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        20
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Random Joke",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Random Joke": {
+      "main": [
+        [
+          {
+            "node": "Format Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1f8acb37-6610-4d7e-9d52-1d563f02674c",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "quick-example-random-joke",
+  "tags": []
+}
